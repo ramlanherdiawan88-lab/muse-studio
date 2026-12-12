@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { assertAppUpdateConfig, unpackedDirectory, writeInnoVerificationManifest } from "./build-inno-installer.mjs";
+import { windowsSupplementalArtifactNames } from "./windows-packaging-contract.mjs";
+import { resolveUpdatePublishConfig } from "./resolve-update-publish-config.mjs";
+
+test("refuses to build an installer whose packed version lost the updater config", async () => {
+	const sourceDir = await mkdtemp(join(tmpdir(), "vetta-inno-test-"));
+	const version = "0.5.42";
+	const resourcesDir = join(sourceDir, "versions", version, "resources");
+	await mkdir(resourcesDir, { recursive: true });
+
+	try {
+		const publishConfig = resolveUpdatePublishConfig({
+			VETTA_UPDATE_PROVIDER: "generic",
+			VETTA_UPDATE_URL: "https://releases.openvetta.com/desktop/test",
+		});
+		assert.throws(() => assertAppUpdateConfig(sourceDir, version, publishConfig), /updater config missing/);
+		assert.doesNotThrow(() => assertAppUpdateConfig(sourceDir, version, undefined));
+
+		await writeFile(join(resourcesDir, "app-update.yml"), "provider: generic\n");
+		assert.doesNotThrow(() => assertAppUpdateConfig(sourceDir, version, publishConfig));
+	} finally {
+		await rm(sourceDir, { recursive: true, force: true });
+	}
+});
+
+test("writes a stable versioned file manifest for pre-publish verification", async () => {
+	const sourceDir = await mkdtemp(join(tmpdir(), "vetta-inno-test-"));
+	const manifestPath = join(sourceDir, "installer.files.json");
+	const versionDir = join(sourceDir, "version");
+	await mkdir(join(versionDir, "resources"), { recursive: true });
+	await Promise.all([
+		writeFile(join(versionDir, "Vetta.exe"), "exe"),
+		writeFile(join(versionDir, "resources", "app.asar"), "asar"),
+	]);
+
+	try {
+		await writeInnoVerificationManifest(versionDir, manifestPath, "1.2.3");
+		assert.deepEqual(JSON.parse(await readFile(manifestPath, "utf8")), {
+			version: "1.2.3",
+			files: [
+				{ path: "resources/app.asar", size: 4 },
+				{ path: "Vetta.exe", size: 3 },
+			],
+		});
+	} finally {
+		await rm(sourceDir, { recursive: true, force: true });
+	}
+});
+
+test("maps each Windows architecture to the electron-builder unpacked directory", () => {
+	assert.equal(unpackedDirectory("x64", "release"), join("release", "win-unpacked"));
+	assert.equal(unpackedDirectory("arm64", "release"), join("release", "win-arm64-unpacked"));
+	assert.throws(() => unpackedDirectory("ia32", "release"), /unsupported Windows architecture: ia32/);
+});
+
+test("names supplemental Windows packages per architecture", () => {
+	assert.deepEqual(windowsSupplementalArtifactNames("1.2.3"), ["Vetta-1.2.3-win-x64.msi", "Vetta-1.2.3-win-x64.zip"]);
+	assert.deepEqual(windowsSupplementalArtifactNames("1.2.3", "arm64"), [
+		"Vetta-1.2.3-win-arm64.msi",
+		"Vetta-1.2.3-win-arm64.zip",
+	]);
+});

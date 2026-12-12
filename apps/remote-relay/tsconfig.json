@@ -1,0 +1,17 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"types": ["@cloudflare/workers-types", "@cloudflare/vitest-pool-workers"],
+		"paths": {
+			"@muse/remote-control": ["../../packages/remote-control/src/index.ts"],
+			"@muse/remote-control/*": ["../../packages/remote-control/src/*"],
+			"@muse/remote-desktop": ["../../packages/remote-desktop/src/index.ts"],
+			"@muse/remote-desktop/protocol": ["../../packages/remote-desktop/src/protocol-entry.ts"],
+			"@muse/remote-desktop/*": ["../../packages/remote-desktop/src/*"]
+		}
+	},
+	"include": ["src/**/*.ts", "test/**/*.ts"]
+}

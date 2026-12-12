@@ -1,0 +1,42 @@
+{
+	"name": "@muse/cli-host",
+	"version": "0.0.1",
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"bin": {
+		"vetta": "dist/cli.js",
+		"vetta-agent": "dist/agent-cli.js",
+		"vetta-cli-app": "dist/cli.js",
+		"vetta-agent-rpc": "dist/agent-rpc-cli.js"
+	},
+	"files": ["dist"],
+	"scripts": {
+		"clean": "rm -rf dist",
+		"build": "tsgo -p tsconfig.build.json",
+		"typecheck": "tsgo --noEmit -p tsconfig.json",
+		"test": "bun ../../scripts/quality/run-vitest.mjs --run",
+		"verify:artifact:installed": "bun ../../scripts/quality/run-vitest.mjs --run test/installed-artifact-runtime.test.ts",
+		"verify:runtime-contract": "bun ../../scripts/quality/run-vitest.mjs --run --maxWorkers=4 contract.test.ts test/runtime-host.test.ts test/agent-runtime-selection.test.ts test/rpc-session-adapter.test.ts test/session-resource-close.test.ts test/agent-runtime-initialization-failure.test.ts test/agent-print-mode.test.ts"
+	},
+	"dependencies": {
+		"@muse/ai": "workspace:*",
+		"@muse/action-rpc": "workspace:*",
+		"@muse/coding-agent": "workspace:*",
+		"@muse/ecosystem-adapter": "workspace:*",
+		"@muse/runtime-core": "workspace:*",
+		"@muse/runtime-mcp": "workspace:*",
+		"@muse/runtime-node": "workspace:*",
+		"@muse/runtime-storage": "workspace:*",
+		"@muse/runtime-subagents": "workspace:*",
+		"chalk": "^5.5.0",
+		"zod": "^4.4.3"
+	},
+	"optionalDependencies": {
+		"@mariozechner/clipboard": "^0.3.2"
+	},
+	"devDependencies": {
+		"typescript": "^5.9.2",
+		"@types/node": "^22.10.5"
+	}
+}

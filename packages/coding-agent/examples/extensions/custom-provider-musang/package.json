@@ -1,0 +1,1 @@
+{"name":"vetta-extension-custom-provider-musang","pi":{"extensions":["./index.ts"]},"private":true,"scripts":{"build":"echo 'nothing to build'","check":"echo 'nothing to check'","clean":"echo 'nothing to clean'"},"type":"module","version":"0.1.0"}

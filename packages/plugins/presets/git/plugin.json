@@ -1,0 +1,31 @@
+{
+	"id": "git",
+	"name": "%plugin.name%",
+	"icon": "icon.png",
+	"version": "0.7.0",
+	"defaultLocale": "zh",
+	"pluginApiVersion": "^2.11.0",
+	"entry": "dist/mf-manifest.json",
+	"moduleFederation": {
+		"remoteName": "git",
+		"expose": "./plugin"
+	},
+	"styles": ["dist/style.css"],
+	"permissions": [
+		"ui.slot.activity-tab",
+		"ui.slot.turn-card",
+		"ui.slot.workspace-view",
+		"ui.slot.header-action",
+		"agent.session.read",
+		"agent.session.write",
+		"agent.command.run",
+		"fs.read",
+		"ai.complete",
+		"storage.read",
+		"storage.write",
+		"fs.write"
+	],
+	"commands": ["git"],
+	"description": "%plugin.description%",
+	"author": "Vetta"
+}

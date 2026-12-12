@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="MUSE STUDIO">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111018" />
+      <stop offset="50%" stop-color="#15141b" />
+      <stop offset="100%" stop-color="#1d1b2a" />
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe55c" />
+      <stop offset="55%" stop-color="#f7b731" />
+      <stop offset="100%" stop-color="#a277ff" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="220" rx="14" fill="url(#bg)" />
+  <rect x="6" y="6" width="1188" height="208" rx="10" fill="none" stroke="#a277ff" stroke-opacity="0.28" stroke-width="2" />
+  <text x="606" y="138" text-anchor="middle" font-family="'Segoe UI Black', 'Arial Black', Impact, sans-serif" font-size="112" font-weight="900" letter-spacing="10" fill="none" stroke="#a277ff" stroke-opacity="0.35" stroke-width="3">MUSE-STUDIO</text>
+  <text x="600" y="132" text-anchor="middle" font-family="'Segoe UI Black', 'Arial Black', Impact, sans-serif" font-size="112" font-weight="900" letter-spacing="10" fill="url(#titleGrad)">MUSE-STUDIO</text>
+  <text x="600" y="178" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="6" fill="#61ffca">AI CREATOR &amp; CODING WORKSPACE</text>
+</svg>

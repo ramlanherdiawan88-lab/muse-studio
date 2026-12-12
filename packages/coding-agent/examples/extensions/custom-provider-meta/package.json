@@ -1,0 +1,1 @@
+{"name":"vetta-extension-custom-provider-meta","pi":{"extensions":["./index.ts"]},"private":true,"scripts":{"build":"echo 'nothing to build'","check":"echo 'nothing to check'","clean":"echo 'nothing to clean'"},"type":"module","version":"1.0.0"}
