@@ -85,7 +85,18 @@ The **local-first AI Creator & Coding Desktop Studio** powered by **Aura Dark Th
 
 ## Quick Install
 
-### Windows (Native, PowerShell)
+### Windows Portable (`.exe` Release)
+
+1. Download **`Muse-Studio-0.6.43-win-x64.exe`** from the [Releases](https://github.com/ramlanherdiawan88-lab/muse-studio/releases) page and double-click to launch (no installation required).
+2. You can immediately configure **Claude, OpenAI, DeepSeek, Gemini, Qwen, Grok, or Kimi** under **Settings → Models → Preset Providers**.
+3. To use **Multi-Account Muse AI (`MusangAPI`)**, start your local `MusangAPI-main` server on port `18610` first, then click **Refresh** in **Settings → Models → Muse AI Accounts** until it shows **`MusangAPI Online`**:
+
+```powershell
+cd path\to\MusangAPI-main
+.\.venv\Scripts\python.exe app.py
+```
+
+### Windows (From Source, PowerShell)
 
 > **Heads up:** Muse Studio runs natively on Windows using **Bun** and **Node.js 20+**. Place `MusangAPI-main` in the sibling folder `../MusangAPI-main` to launch both together.
 
